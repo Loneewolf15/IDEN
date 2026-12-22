@@ -19,6 +19,7 @@ def pretend_iden(document: bytes, **changes) -> tuple[str, dict]:
     claims = {
         "aud": "example-service",
         "environment": "sandbox",
+        "session_id": "demo-session",
         "purpose": "affidavit_signing",
         "document_hash": hashlib.sha256(document).hexdigest(),
         "verified": True,
@@ -36,7 +37,7 @@ def main() -> None:
     for name, copy in (("Same document", document), ("One character changed", document + b".")):
         document_hash = hashlib.sha256(copy).hexdigest()
         try:
-            check_result(result, jwks, "example-service", document_hash, "sandbox")
+            check_result(result, jwks, "example-service", document_hash, "demo-session", "sandbox")
             print(f"{name}: accepted")
         except ResultError as error:
             print(f"{name}: refused, {error}")

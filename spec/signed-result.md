@@ -46,8 +46,9 @@ Refuse the result unless **all** of these are true:
 2. The signature is valid for the public key with the same `kid`.
 3. `aud` is your own service identifier.
 4. `document_hash` matches the document you hold. Work it out yourself.
-5. `environment` is `production`, unless you are testing.
-6. `verified` is `true`. **Failed checks are signed too, so a valid signature alone does not mean the person passed.**
+5. `session_id` is the check you opened for this person. Two people can sign the same document, so without this one signer's result would pass for the other's.
+6. `environment` is `production`, unless you are testing.
+7. `verified` is `true`. **Failed checks are signed too, so a valid signature alone does not mean the person passed.**
 
 ## Open questions
 

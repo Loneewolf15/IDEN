@@ -10,13 +10,13 @@ HASH = hashlib.sha256(DOCUMENT).hexdigest()
 
 class CheckResult(unittest.TestCase):
     def refuse(self, result, jwks, reason, audience="example-service", document_hash=HASH,
-               environment="sandbox"):
+               session_id="demo-session", environment="sandbox"):
         with self.assertRaisesRegex(ResultError, reason):
-            check_result(result, jwks, audience, document_hash, environment)
+            check_result(result, jwks, audience, document_hash, session_id, environment)
 
     def test_good_result(self):
         result, jwks = pretend_iden(DOCUMENT)
-        claims = check_result(result, jwks, "example-service", HASH, "sandbox")
+        claims = check_result(result, jwks, "example-service", HASH, "demo-session", "sandbox")
         self.assertEqual(claims["purpose"], "affidavit_signing")
 
     def test_signed_failure_is_refused(self):
@@ -28,6 +28,10 @@ class CheckResult(unittest.TestCase):
         self.refuse(result, jwks, "another service", audience="someone-else")
         self.refuse(result, jwks, "different document", document_hash="0" * 64)
         self.refuse(result, jwks, "from sandbox", environment="production")
+
+    def test_result_of_another_signer_of_the_same_document(self):
+        result, jwks = pretend_iden(DOCUMENT, session_id="someone-else")
+        self.refuse(result, jwks, "different check")
 
     def test_other_key(self):
         result, _ = pretend_iden(DOCUMENT)
