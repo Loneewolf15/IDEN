@@ -66,4 +66,6 @@ The most useful help now is criticism of the draft format. [Open an issue](../..
 
 ## Licence
 
-An open licence has not been chosen yet. Until one is added, normal copyright applies: you can read this code and open issues, but you do not yet have permission to reuse it.
+[Apache License 2.0](LICENSE). You may use, change and share this code, including in commercial products, under its terms. The licence does not give permission to use the IDEN name or logo as your own.
+
+Unless you say otherwise, anything you contribute is under the same licence.
